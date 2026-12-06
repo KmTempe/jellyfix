@@ -101,6 +101,8 @@ class TicketLifecycleTests(unittest.TestCase):
         self.environment = patch.dict(
             os.environ,
             {
+                # Windows OpenSSL needs SystemRoot to initialize TLS.
+                **({"SystemRoot": os.environ["SystemRoot"]} if "SystemRoot" in os.environ else {}),
                 "JELLYFIX_ENV": "development",
                 "DATABASE_PATH": str(Path(self.temp_dir.name) / "tickets.db"),
                 "PUBLIC_ORIGIN": "http://testserver",
